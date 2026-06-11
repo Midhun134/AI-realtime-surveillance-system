@@ -1,0 +1,9 @@
+the ec2 that was used for yolo processing was gd4n.xlarge instance which contains gpu for yolo inference, these are the prerequisites needed for the yolo to infer smoothly ->
+nvidia-smi 
+sudo apt update 
+sudo apt install -y python3.12-venv 
+python3 -m venv /opt/dlami/nvme/yolo-env 
+. /opt/dlami/nvme/yolo-env/bin/activate 
+pip install torch torchvision ultralytics boto3 
+# Auto-download on first use python -c "from ultralytics import YOLO; model = YOLO('yolov8n.pt'); print('✅ Model ready')" 
+#to verify if yolo is running properly python -c " from ultralytics import YOLO model = YOLO('yolov8n.pt') # Test inference on a dummy image results = model('https://ultralytics.com/images/bus.jpg') print('✅ Model loaded and inference successful!') print(f'Detected {len(results[0].boxes)} objects in test image') "
