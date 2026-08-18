@@ -31,3 +31,8 @@ WebSocket API: Pushes real-time threat alerts and AI explanations directly to co
 System Monitoring: Amazon CloudWatch monitors EC2 cluster health and gathers system logs across all processing nodes.
 
 Client Interface: A Qt Surveillance Dashboard authenticates users via Cognito and displays real-time alert streams, system status, and detailed logs.
+
+
+
+
+
