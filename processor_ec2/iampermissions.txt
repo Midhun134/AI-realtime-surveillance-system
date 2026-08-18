@@ -1,0 +1,53 @@
+1) AmazonSSMManagedEC2InstanceDefaultPolicy
+2) customer inline policy ->
+   {
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "S3Access",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+            ],
+            "Resource": [
+                "arn:aws:s3:::aggregated-data-bucket010",
+                "arn:aws:s3:::aggregated-data-bucket010/*",
+                "arn:aws:s3:::app-9",
+                "arn:aws:s3:::app-9/*"
+            ]
+        },
+        {
+            "Sid": "CloudWatchLogs",
+            "Effect": "Allow",
+            "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams"
+            ],
+            "Resource": [
+                "arn:"
+            ]
+        },
+        {
+            "Sid": "KinesisAccess",
+            "Effect": "Allow",
+            "Action": [
+                "kinesis:DescribeStream",
+                "kinesis:DescribeStreamSummary",
+                "kinesis:GetRecords",
+                "kinesis:GetShardIterator",
+                "kinesis:ListStreams",
+                "kinesis:ListShards",
+                "kinesis:PutRecord",
+                "kinesis:PutRecords"
+            ],
+            "Resource": [
+                "arn:aws:kinesis:*:*:stream/*"
+            ]
+        }
+    ]
+}
